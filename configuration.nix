@@ -2,7 +2,7 @@
 
 let
   # Use v4l2-ctl --list-devices to find the IR capture device, then set its basename here.
-  irCamera = "/dev/video2"; # For example, "video2".
+  irCamera = "video2"; # For example, "video2".
 in
 {
   # Generate this file on the target machine with nixos-generate-config.
@@ -43,6 +43,7 @@ in
   };
 
   environment.systemPackages = with pkgs; [
+    chromium
     curl
     git
     nano
