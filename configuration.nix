@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
   # Use v4l2-ctl --list-devices to find the IR capture device, then set its basename here.
@@ -40,24 +40,33 @@ in
     device = irCamera;
   };
 
-  # Use face recognition for Plasma screen unlock and keep password fallback.
+  # Use password authentication for Plasma unlock while troubleshooting Howdy.
   security.pam.howdy.enable = false;
-  security.pam.services.kde.howdy = {
-    enable = true;
-    control = "sufficient";
-  };
+  security.pam.services.kde.howdy.enable = false;
 
   users.users.antblu = {
     isNormalUser = true;
     extraGroups = [ "wheel" "networkmanager" ];
   };
 
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "antigravity-ide"
+    "obsidian"
+    "spotify"
+    "vscode"
+  ];
+
   environment.systemPackages = with pkgs; [
+    antigravity-ide
     chromium
+    codex
     curl
     git
     nano
+    obsidian
+    spotify
     v4l-utils
+    vscode
   ];
 
   # For a new 26.11 install. Keep the original value on existing systems.
