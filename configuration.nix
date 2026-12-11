@@ -21,6 +21,16 @@ in
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
 
+  # Let KDE find the application menu even when XDG_MENU_PREFIX is unset.
+  environment.etc."xdg/menus/applications.menu".source =
+    "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
+
+  xdg.mime.defaultApplications = {
+    "text/html" = "chromium-browser.desktop";
+    "x-scheme-handler/http" = "chromium-browser.desktop";
+    "x-scheme-handler/https" = "chromium-browser.desktop";
+  };
+
   services.howdy = {
     enable = true;
     settings.video.device_path = "/dev/${irCamera}";
