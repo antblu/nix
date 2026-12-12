@@ -2,14 +2,12 @@
 
 {
   imports = [
-    ./hardware-configuration.nix
-    ../../modules/shim.nix
-    ../../modules/boot.nix
-    ../../modules/networking.nix
-    ../../modules/desktop.nix
-    ../../modules/packages.nix
-    ../../modules/users.nix
-    ../../modules/gitops.nix
+    ./hardware
+    ../../../modules/networking.nix
+    ../../../modules/plasma.nix
+    ../../../modules/packages.nix
+    ../../../modules/users.nix
+    ../../../modules/gitops.nix
   ];
 
   networking.hostName = "nixos";

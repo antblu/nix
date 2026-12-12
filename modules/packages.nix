@@ -5,6 +5,7 @@
     # Desktop applications
     firefox
     google-chrome
+    nextcloud-talk-desktop
     obsidian
     proton-vpn
     spotify

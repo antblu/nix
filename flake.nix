@@ -17,7 +17,7 @@
 
         modules = [
           lanzaboote.nixosModules.lanzaboote
-          ./hosts/nixos/configuration.nix
+          ./hosts/laptops/nixos/configuration.nix
         ];
       };
     };

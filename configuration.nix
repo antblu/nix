@@ -1,12 +1,10 @@
 { lib, pkgs, ... }:
 
-let
-  # Use v4l2-ctl --list-devices to find the IR capture device, then set its basename here.
-  irCamera = "video2"; # For example, "video2".
-in
 {
-  # Generate this file on the target machine with nixos-generate-config.
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hosts/laptops/nixos/hardware/hardware-configuration.nix
+    ./hosts/laptops/nixos/hardware/ir-camera.nix
+  ];
 
   # Boot settings for a UEFI system.
   boot.loader.systemd-boot.enable = true;
@@ -20,6 +18,7 @@ in
 
   services.desktopManager.plasma6.enable = true;
   services.displayManager.plasma-login-manager.enable = true;
+  programs.steam.enable = true;
 
   # Let KDE find the application menu even when XDG_MENU_PREFIX is unset.
   environment.etc."xdg/menus/applications.menu".source =
@@ -31,17 +30,7 @@ in
     "x-scheme-handler/https" = "firefox.desktop";
   };
 
-  services.howdy = {
-    enable = true;
-    settings.video.device_path = "/dev/${irCamera}";
-  };
-  services.linux-enable-ir-emitter = {
-    enable = true;
-    device = irCamera;
-  };
-
   # Use password authentication for Plasma unlock while troubleshooting Howdy.
-  security.pam.howdy.enable = false;
   security.pam.services.kde.howdy.enable = false;
 
   users.users.antblu = {
@@ -53,6 +42,8 @@ in
     "antigravity-ide"
     "obsidian"
     "spotify"
+    "steam"
+    "steam-unwrapped"
     "vscode"
   ];
 
@@ -63,6 +54,7 @@ in
     curl
     git
     nano
+    nextcloud-talk-desktop
     obsidian
     spotify
     v4l-utils
