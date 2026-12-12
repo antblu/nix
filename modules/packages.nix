@@ -13,8 +13,7 @@
     # Development and AI
     vscode
     codex
-    chatgpt # ChatGPT desktop app with Codex
-    antigravity-ide
+    chatgpt
     antigravity-hub
 
     # Utilities

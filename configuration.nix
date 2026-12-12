@@ -39,7 +39,6 @@
   };
 
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    "antigravity-ide"
     "obsidian"
     "spotify"
     "steam"
@@ -48,7 +47,6 @@
   ];
 
   environment.systemPackages = with pkgs; [
-    antigravity-ide
     firefox
     codex
     curl
