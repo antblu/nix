@@ -2,8 +2,17 @@
 
 {
   environment.systemPackages = with pkgs; [
-    # Desktop
-    chromium
+    # Desktop applications
+    firefox
+    google-chrome
+    obsidian
+    spotify
+
+    # Development and AI
+    vscode
+    codex
+    antigravity-ide
+    antigravity-hub
 
     # Utilities
     curl
@@ -29,4 +38,3 @@
     ansible
   ];
 }
-
