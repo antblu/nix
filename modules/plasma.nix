@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 
 {
   services.desktopManager.plasma6.enable = true;
@@ -20,6 +20,16 @@
     OnlyShowIn=KDE;
     Exec=${pkgs.kdePackages.plasma-workspace}/bin/plasma-apply-colorscheme BreezeDark
   '';
+
+  environment.etc."xdg/autostart/tailscale-systray.desktop" = lib.mkIf config.services.tailscale.enable {
+    text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=Tailscale
+      OnlyShowIn=KDE;
+      Exec=${lib.getExe config.services.tailscale.package} systray
+    '';
+  };
 
   services.xserver.xkb.layout = "us";
 
