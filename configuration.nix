@@ -26,9 +26,9 @@ in
     "${pkgs.kdePackages.plasma-workspace}/etc/xdg/menus/plasma-applications.menu";
 
   xdg.mime.defaultApplications = {
-    "text/html" = "chromium-browser.desktop";
-    "x-scheme-handler/http" = "chromium-browser.desktop";
-    "x-scheme-handler/https" = "chromium-browser.desktop";
+    "text/html" = "firefox.desktop";
+    "x-scheme-handler/http" = "firefox.desktop";
+    "x-scheme-handler/https" = "firefox.desktop";
   };
 
   services.howdy = {
@@ -58,7 +58,7 @@ in
 
   environment.systemPackages = with pkgs; [
     antigravity-ide
-    chromium
+    firefox
     codex
     curl
     git
