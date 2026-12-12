@@ -1,6 +1,9 @@
 { config, ... }:
 
 {
+  # Enable face authentication for the Plasma session lock screen.
+  security.pam.services.kde.howdy.enable = true;
+
   # Plasma Login Manager defines a custom PAM stack with a password fallback.
   security.pam.services.plasmalogin.rules.auth.howdy = {
     order = config.security.pam.services.plasmalogin.rules.auth.login.order - 10;
