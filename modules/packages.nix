@@ -9,6 +9,7 @@
     obsidian
     proton-vpn
     spotify
+    steam
 
     # Development and AI
     vscode
