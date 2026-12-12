@@ -6,6 +6,7 @@
     firefox
     google-chrome
     obsidian
+    proton-vpn
     spotify
 
     # Development and AI
